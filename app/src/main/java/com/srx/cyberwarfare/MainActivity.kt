@@ -95,9 +95,9 @@ fun SrxApp() {
                             Text("Learn with guided missions, sample evidence and controlled exercises.", color = Muted)
                             Spacer(Modifier.height(14.dp))
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Stat("03", "TEAMS")
-                                Stat("04", "STARTER MISSIONS")
-                                Stat("100%", "SAFE BY DESIGN")
+                                Stat(Modifier.weight(1f), "03", "TEAMS")
+                                Stat(Modifier.weight(1f), "04", "STARTER MISSIONS")
+                                Stat(Modifier.weight(1f), "100%", "SAFE BY DESIGN")
                             }
                         } }
                         item { Text("CHOOSE YOUR TEAM", color = Neon, fontWeight = FontWeight.Bold, letterSpacing = 1.sp) }
@@ -166,8 +166,8 @@ private fun PanelCard(modifier: Modifier = Modifier, content: @Composable Column
 }
 
 @Composable
-private fun Stat(value: String, label: String) {
-    Column(Modifier.weight(1f)) {
+private fun Stat(modifier: Modifier = Modifier, value: String, label: String) {
+    Column(modifier) {
         Text(value, color = Neon, fontWeight = FontWeight.ExtraBold, fontSize = 19.sp)
         Text(label, color = Muted, fontSize = 9.sp)
     }
